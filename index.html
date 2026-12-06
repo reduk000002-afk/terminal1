@@ -93,6 +93,71 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #30363d #0d1117;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    /* Стили полосы прокрутки в стиле сайта */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+      border-radius: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 8px;
+      border: 2px solid #0d1117;
+      transition: background-color 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #484f58;
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      background: #1f6feb;
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: #0d1117;
+    }
+
+    ::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .market-column,
+    .dropdown,
+    .modal {
+      scrollbar-color: #30363d #161b22;
+    }
+
+    .market-column::-webkit-scrollbar-track,
+    .dropdown::-webkit-scrollbar-track,
+    .modal::-webkit-scrollbar-track {
+      background: #161b22;
+    }
+
+    .market-column::-webkit-scrollbar-thumb,
+    .dropdown::-webkit-scrollbar-thumb,
+    .modal::-webkit-scrollbar-thumb {
+      border-color: #161b22;
+    }
+
+    .balance-info::-webkit-scrollbar,
+    .category-tabs::-webkit-scrollbar {
+      height: 4px;
     }
 
     body {
