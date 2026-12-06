@@ -309,91 +309,520 @@
 
     .login-container {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
-      background-color: #0d1117;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(31, 111, 235, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(22, 199, 132, 0.08), transparent 40%),
+        #0d1117;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
+      justify-content: space-between;
       z-index: 1000;
-      padding-top: 80px;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .login-topbar {
+      width: 100%;
+      min-height: 56px;
+      background: rgba(22, 27, 34, 0.92);
+      border-bottom: 1px solid #30363d;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .login-brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #1f6feb, #388bfd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .login-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .login-brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f0f6fc;
+      letter-spacing: 0.6px;
+    }
+
+    .login-brand-sub {
+      font-size: 11px;
+      color: #8b949e;
+    }
+
+    .login-ticker-strip {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .login-ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+      color: #c9d1d9;
+      padding-right: 16px;
+      border-right: 1px solid #21262d;
+    }
+
+    .login-ticker-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .login-ticker-sym {
+      font-weight: 600;
+      color: #f0f6fc;
+    }
+
+    .login-ticker-chg {
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .login-security-pill {
+      font-size: 11px;
+      color: #8b949e;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 5px 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .login-stage {
+      width: 100%;
+      max-width: 1120px;
+      margin: auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) 410px;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .login-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .login-eyebrow {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #58a6ff;
+      background: rgba(31, 111, 235, 0.12);
+      border: 1px solid rgba(31, 111, 235, 0.35);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .login-hero-title {
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #f0f6fc;
+      letter-spacing: -0.3px;
+    }
+
+    .login-hero-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #8b949e;
+      max-width: 540px;
+    }
+
+    .login-market-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .login-market-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #1c2128;
+      border-bottom: 1px solid #30363d;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c9d1d9;
+    }
+
+    .login-market-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #8b949e;
+    }
+
+    .login-market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: #21262d;
+    }
+
+    .login-market-cell {
+      background: #161b22;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .login-market-asset {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .login-market-sym {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f0f6fc;
+    }
+
+    .login-market-name {
+      font-size: 11px;
+      color: #8b949e;
+    }
+
+    .login-market-nums {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .login-market-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f0f6fc;
+    }
+
+    .login-market-change {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .login-market-change.positive {
+      background: rgba(22, 199, 132, 0.12);
+    }
+
+    .login-market-change.negative {
+      background: rgba(234, 57, 67, 0.12);
+    }
+
+    .login-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .login-spec-item {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .login-spec-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f0f6fc;
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .login-spec-label {
+      font-size: 11px;
+      color: #8b949e;
+      line-height: 1.35;
     }
 
     .login-form {
       background: #161b22;
-      padding: 30px;
-      border-radius: 10px;
+      padding: 28px;
+      border-radius: 12px;
       border: 1px solid #30363d;
-      width: calc(100% - 40px);
-      max-width: 400px;
-      margin-top: 20px;
-      margin-left: 20px;
-      margin-right: 20px;
+      width: 100%;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-form-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .login-form-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #58a6ff;
+      margin-bottom: 6px;
     }
 
     .login-form h2 {
-      text-align: center;
-      margin-bottom: 20px;
+      text-align: left;
+      margin-bottom: 6px;
       color: #f0f6fc;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .login-form-subtitle {
+      font-size: 13px;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+
+    .login-field {
+      margin-bottom: 16px;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8b949e;
+      margin-bottom: 6px;
+    }
+
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
     }
 
     .login-form input {
       width: 100%;
-      padding: 15px;
-      margin-bottom: 15px;
+      padding: 12px 14px;
+      margin-bottom: 0;
       background: #0d1117;
       border: 1px solid #30363d;
-      color: white;
-      border-radius: 5px;
-      font-size: 16px;
-      min-height: 50px;
+      color: #f0f6fc;
+      border-radius: 6px;
+      font-size: 14px;
+      height: 44px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    
+
+    .login-form input:focus {
+      outline: none;
+      border-color: #1f6feb;
+      box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.15);
+    }
+
+    .login-form input.has-toggle {
+      padding-right: 84px;
+    }
+
     /* Стили для открытого пароля - без маскировки */
     .login-form input[type="password"],
     .login-form input[type="text"] {
-      -webkit-text-security: none !important;
-      text-security: none !important;
       font-family: 'Courier New', monospace;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
 
-    .login-form button {
+    .login-toggle-pass {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      height: 28px;
+      width: auto;
+      min-height: 0;
+      transition: background-color 0.15s;
+    }
+
+    .login-toggle-pass:hover {
+      background: #30363d;
+      color: #ffffff;
+    }
+
+    .login-submit-btn {
       width: 100%;
-      padding: 15px;
+      padding: 0 16px;
       background-color: #1f6feb;
       color: white;
       border: none;
-      border-radius: 5px;
-      font-size: 16px;
+      border-radius: 6px;
+      font-size: 14px;
       cursor: pointer;
       font-weight: 600;
-      min-height: 50px;
+      height: 44px;
+      margin-top: 6px;
+      transition: background-color 0.15s, opacity 0.15s;
+    }
+
+    .login-submit-btn:hover:not(:disabled) {
+      background-color: #2b7ff5;
+    }
+
+    .login-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
 
     .login-error {
       color: #f85149;
+      background: rgba(248, 81, 73, 0.1);
+      border: 1px solid rgba(248, 81, 73, 0.35);
+      border-radius: 6px;
+      padding: 10px 12px;
       text-align: center;
-      margin-top: 10px;
-      font-size: 14px;
+      margin-top: 12px;
+      font-size: 13px;
       display: none;
     }
 
     .register-link {
       text-align: center;
-      margin-top: 15px;
-      font-size: 14px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #21262d;
+      font-size: 13px;
       color: #8b949e;
     }
 
     .register-link a {
-      color: #1f6feb;
+      color: #58a6ff;
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    .login-card-footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #6e7681;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .login-bottom-bar {
+      width: 100%;
+      border-top: 1px solid #21262d;
+      background: rgba(13, 17, 23, 0.9);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 11px;
+      color: #6e7681;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .login-stage {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        gap: 20px;
+        padding: 20px 16px;
+      }
+
+      .login-showcase {
+        order: 2;
+      }
+
+      .login-form {
+        order: 1;
+      }
+
+      .login-hero-title {
+        font-size: 24px;
+      }
+
+      .login-security-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .login-topbar {
+        padding: 10px 14px;
+        min-height: 50px;
+      }
+
+      .login-ticker-strip {
+        display: none;
+      }
+
+      .login-form {
+        padding: 22px 18px;
+      }
+
+      .login-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .login-market-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .login-bottom-bar {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px 14px;
+      }
     }
 
     .main-container {
@@ -1829,52 +2258,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .mobile-bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: #161b22;
-      border-top: 1px solid #30363d;
-      display: flex;
-      justify-content: space-around;
-      padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
-      z-index: 1000;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .mobile-nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: #8b949e;
-      font-size: 12px;
-      cursor: pointer;
-      padding: 8px;
-      border-radius: 8px;
-      transition: all 0.2s;
-      min-width: 60px;
-      flex: 1;
-      max-width: 90px;
-      min-height: 44px;
-    }
-
-    .mobile-nav-item.active {
-      color: #1f6feb;
-      background: rgba(31, 111, 235, 0.1);
-    }
-
-    .mobile-nav-item img {
-      width: 24px;
-      height: 24px;
-      margin-bottom: 4px;
-      filter: brightness(0.8);
-    }
-
-    .mobile-nav-item.active img {
-      filter: brightness(1);
-    }
-
     .request-buttons {
       display: flex;
       flex-direction: column;
@@ -2456,10 +2839,6 @@
         display: none;
       }
 
-      .mobile-bottom-nav {
-        display: none;
-      }
-
       .desktop-positions-container {
         display: flex;
         margin-top: 12px;
@@ -2520,7 +2899,7 @@
 
       .page-content {
         margin-top: 56px;
-        margin-bottom: calc(80px + env(safe-area-inset-bottom));
+        margin-bottom: env(safe-area-inset-bottom);
         padding: max(12px, env(safe-area-inset-left));
         padding-bottom: 20px;
         width: 100%;
@@ -2568,10 +2947,6 @@
 
       .desktop-positions-container {
         display: none;
-      }
-
-      .mobile-bottom-nav {
-        display: flex;
       }
 
       .wallet-tabs {
@@ -2630,17 +3005,6 @@
     }
 
     @media (max-width: 360px) {
-      
-      .mobile-nav-item {
-        padding: 6px;
-        font-size: 11px;
-      }
-      
-      .mobile-nav-item img {
-        width: 22px;
-        height: 22px;
-      }
-
       .wallet-tab {
         min-width: 100%;
       }
@@ -2673,16 +3037,87 @@
 
 <!-- Форма входа -->
 <div id="loginContainer" class="login-container">
-  <div class="login-form">
-    <h2>Вход в терминал</h2>
-    <input type="text" id="loginEmail" placeholder="Логин" required>
-    <!-- Пароль в открытом виде, без маскировки -->
-    <input type="text" id="loginPassword" placeholder="Пароль" required>
-    <button id="loginButton">Войти</button>
-    <div id="loginError" class="login-error">Неверный логин или пароль</div>
-    <div class="register-link">
-      Нет аккаунта? <a href="https://tradegalardro.com/register/" target="_blank">Зарегистрироваться</a>
+  <div class="login-topbar">
+    <div class="login-brand">
+      <div class="login-brand-mark">G</div>
+      <div class="login-brand-text">
+        <span class="login-brand-name">GALARDRO</span>
+        <span class="login-brand-sub">Фьючерсный терминал</span>
+      </div>
     </div>
+    <div class="login-ticker-strip" id="loginTickerStrip"></div>
+    <div class="login-security-pill">TLS 1.3 · Прямое исполнение</div>
+  </div>
+
+  <div class="login-stage">
+    <div class="login-showcase">
+      <span class="login-eyebrow">Институциональный доступ</span>
+      <h1 class="login-hero-title">Терминал маржинальной и спотовой торговли</h1>
+      <p class="login-hero-desc">
+        Единое рабочее пространство с биржевым стаканом, графиками TradingView, контролем рисков TP/SL и доступом к глобальным акциям, криптовалютам, сырью, индексам и валютным парам.
+      </p>
+
+      <div class="login-market-card">
+        <div class="login-market-header">
+          <span>Ключевые котировки рынка</span>
+          <span class="login-market-sub">Обновление в реальном времени</span>
+        </div>
+        <div class="login-market-grid" id="loginMarketGrid"></div>
+      </div>
+
+      <div class="login-specs">
+        <div class="login-spec-item">
+          <div class="login-spec-value">До 100x</div>
+          <div class="login-spec-label">Настраиваемое кредитное плечо</div>
+        </div>
+        <div class="login-spec-item">
+          <div class="login-spec-value">5 рынков</div>
+          <div class="login-spec-label">Акции, Крипто, Форекс, Индексы, Сырье</div>
+        </div>
+        <div class="login-spec-item">
+          <div class="login-spec-value">0.02%</div>
+          <div class="login-spec-label">Средний спред по ликвидным парам</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form">
+      <div class="login-form-header">
+        <div class="login-form-kicker">Авторизация</div>
+        <h2>Вход в терминал</h2>
+        <div class="login-form-subtitle">Введите логин и пароль торгового счета для продолжения</div>
+      </div>
+
+      <div class="login-field">
+        <label for="loginEmail">Логин</label>
+        <div class="login-input-wrap">
+          <input type="text" id="loginEmail" placeholder="Введите логин" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="login-field">
+        <label for="loginPassword">Пароль</label>
+        <div class="login-input-wrap">
+          <input type="text" id="loginPassword" class="has-toggle" placeholder="Введите пароль" autocomplete="current-password" required>
+          <button type="button" class="login-toggle-pass" id="togglePasswordBtn" onclick="toggleLoginPasswordVisibility()">Скрыть</button>
+        </div>
+      </div>
+
+      <button type="button" id="loginButton" class="login-submit-btn">Войти в терминал</button>
+      <div id="loginError" class="login-error">Неверный логин или пароль</div>
+
+      <div class="register-link">
+        Нет торгового счета? <a href="https://tradegalardro.com/register/" target="_blank">Зарегистрироваться</a>
+      </div>
+      <div class="login-card-footer">
+        Защищенная сессия · Контроль блокировок и ордеров в реальном времени
+      </div>
+    </div>
+  </div>
+
+  <div class="login-bottom-bar">
+    <span>Galardro Trading Infrastructure</span>
+    <span>Стакан заявок · Графики · Управление позициями</span>
   </div>
 </div>
 
@@ -3314,26 +3749,6 @@
   </div>
 </div>
 
-<!-- Мобильная навигация внизу -->
-<div class="mobile-bottom-nav" id="mobileBottomNav">
-  <div class="mobile-nav-item active" onclick="showPage('trade')">
-    <img src="https://img.icons8.com/ios-filled/24/ffffff/home.png" alt="Торговля" />
-    <div>Торговля</div>
-  </div>
-  <div class="mobile-nav-item" onclick="showPage('profile')">
-    <img src="https://img.icons8.com/ios-filled/24/ffffff/user-male-circle.png" alt="Профиль" />
-    <div>Профиль</div>
-  </div>
-  <div class="mobile-nav-item" onclick="showPage('deposit')">
-    <img src="https://img.icons8.com/ios-filled/24/ffffff/money-transfer.png" alt="Депозит" />
-    <div>Депозит</div>
-  </div>
-  <div class="mobile-nav-item" onclick="showPage('withdraw')">
-    <img src="https://img.icons8.com/ios-filled/24/ffffff/export.png" alt="Вывод" />
-    <div>Вывод</div>
-  </div>
-</div>
-
 <!-- Модальные окна -->
 <div class="modal-overlay" id="vipModal">
   <div class="modal">
@@ -3895,6 +4310,79 @@ function updateQuickButtons() {
 // ОСНОВНЫЕ ФУНКЦИИ
 // =============================================
 
+function toggleLoginPasswordVisibility() {
+  const input = document.getElementById('loginPassword');
+  const btn = document.getElementById('togglePasswordBtn');
+  if (!input || !btn) return;
+  if (input.type === 'text') {
+    input.type = 'password';
+    btn.textContent = 'Показать';
+  } else {
+    input.type = 'text';
+    btn.textContent = 'Скрыть';
+  }
+}
+
+const loginShowcaseAssets = [
+  { symbol: 'BTC/USD', name: 'Bitcoin', price: 96420.00, change: 2.34, decimals: 2 },
+  { symbol: 'ETH/USD', name: 'Ethereum', price: 3640.50, change: 1.82, decimals: 2 },
+  { symbol: 'AAPL', name: 'Apple Inc.', price: 228.40, change: 0.95, decimals: 2 },
+  { symbol: 'TSLA', name: 'Tesla Inc.', price: 342.50, change: -1.14, decimals: 2 },
+  { symbol: 'GOLD', name: 'Gold Spot', price: 2648.50, change: 0.46, decimals: 2 },
+  { symbol: 'EUR/USD', name: 'Euro / US Dollar', price: 1.0562, change: -0.21, decimals: 4 }
+];
+let loginTickerInterval = null;
+
+function renderLoginMarketSnapshot() {
+  const stripEl = document.getElementById('loginTickerStrip');
+  const gridEl = document.getElementById('loginMarketGrid');
+  if (!stripEl || !gridEl) return;
+
+  stripEl.innerHTML = loginShowcaseAssets.map(item => {
+    const cls = item.change >= 0 ? 'positive' : 'negative';
+    const sign = item.change >= 0 ? '+' : '';
+    return `
+      <div class="login-ticker-item">
+        <span class="login-ticker-sym">${item.symbol}</span>
+        <span>$${item.price.toFixed(item.decimals)}</span>
+        <span class="login-ticker-chg ${cls}">${sign}${item.change.toFixed(2)}%</span>
+      </div>
+    `;
+  }).join('');
+
+  gridEl.innerHTML = loginShowcaseAssets.map(item => {
+    const cls = item.change >= 0 ? 'positive' : 'negative';
+    const sign = item.change >= 0 ? '+' : '';
+    return `
+      <div class="login-market-cell">
+        <div class="login-market-asset">
+          <span class="login-market-sym">${item.symbol}</span>
+          <span class="login-market-name">${item.name}</span>
+        </div>
+        <div class="login-market-nums">
+          <span class="login-market-price">$${item.price.toFixed(item.decimals)}</span>
+          <span class="login-market-change ${cls}">${sign}${item.change.toFixed(2)}%</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function startLoginMarketTicker() {
+  renderLoginMarketSnapshot();
+  if (loginTickerInterval) clearInterval(loginTickerInterval);
+  loginTickerInterval = setInterval(() => {
+    const loginContainer = document.getElementById('loginContainer');
+    if (!loginContainer || loginContainer.style.display === 'none') return;
+    loginShowcaseAssets.forEach(item => {
+      const pctStep = (Math.random() - 0.49) * 0.0012;
+      item.price = Math.max(0.0001, item.price * (1 + pctStep));
+      item.change = Math.max(-9.9, Math.min(9.9, item.change + (Math.random() - 0.5) * 0.08));
+    });
+    renderLoginMarketSnapshot();
+  }, 2800);
+}
+
 // 1. Вход в систему
 async function checkLogin() {
   if (!supabaseClient) {
@@ -3905,10 +4393,16 @@ async function checkLogin() {
   const login = document.getElementById('loginEmail').value.trim();
   const password = document.getElementById('loginPassword').value;
   const errorElement = document.getElementById('loginError');
+  const loginBtn = document.getElementById('loginButton');
   
   if (!login || !password) {
     errorElement.style.display = 'block';
     return;
+  }
+
+  if (loginBtn) {
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Проверка данных...';
   }
   
   try {
@@ -3992,6 +4486,11 @@ async function checkLogin() {
     console.error('Критическая ошибка при входе:', error);
     errorElement.style.display = 'block';
     showToast('Ошибка входа: ' + error.message, 'error');
+  } finally {
+    if (loginBtn) {
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Войти в терминал';
+    }
   }
 }
 
@@ -4044,7 +4543,6 @@ function logout() {
 function showPage(page) {
   document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
-  document.querySelectorAll('.mobile-nav-item').forEach(item => item.classList.remove('active'));
   
   document.getElementById(`${page}-page`).classList.add('active');
   
@@ -4056,14 +4554,6 @@ function showPage(page) {
     const sidebarItems = document.querySelectorAll('.sidebar-item');
     const pages = ['trade', 'profile', 'deposit', 'withdraw'];
     sidebarItems.forEach((item, index) => {
-      if (pages[index] === page) {
-        item.classList.add('active');
-      }
-    });
-  } else {
-    const mobileItems = document.querySelectorAll('.mobile-nav-item');
-    const pages = ['trade', 'profile', 'deposit', 'withdraw'];
-    mobileItems.forEach((item, index) => {
       if (pages[index] === page) {
         item.classList.add('active');
       }
@@ -5285,16 +5775,32 @@ window.addEventListener('DOMContentLoaded', async function() {
     document.getElementById('mainContent').style.display = 'none';
   }
   
+  startLoginMarketTicker();
   setupEventListeners();
 });
 
 // Настройка обработчиков событий
 function setupEventListeners() {
-  // Кнопка входа
+  // Кнопка входа и отправка по Enter
   const loginButton = document.getElementById('loginButton');
   if (loginButton) {
     loginButton.addEventListener('click', checkLogin);
   }
+  ['loginEmail', 'loginPassword'].forEach(id => {
+    const field = document.getElementById(id);
+    if (field) {
+      field.addEventListener('input', () => {
+        const errorElement = document.getElementById('loginError');
+        if (errorElement) errorElement.style.display = 'none';
+      });
+      field.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkLogin();
+        }
+      });
+    }
+  });
   
   // Кнопки торговли
   const longBtn = document.getElementById('longBtn');
