@@ -174,25 +174,25 @@
       display: flex;
       justify-content: space-between;
       background: #161b22;
-      padding: 10px max(20px, env(safe-area-inset-right));
-      padding-left: max(20px, env(safe-area-inset-left));
+      padding: 8px max(16px, env(safe-area-inset-right));
+      padding-left: max(16px, env(safe-area-inset-left));
       border-bottom: 1px solid #30363d;
       position: sticky;
       top: 0;
       z-index: 101;
-      font-size: 14px;
+      font-size: 13px;
       align-items: center;
-      height: 60px;
+      height: 56px;
       width: 100%;
     }
 
     .balance-info {
       display: flex;
-      gap: 15px;
+      gap: 20px;
       align-items: center;
       overflow-x: auto;
       white-space: nowrap;
-      max-width: 60%;
+      max-width: 65%;
     }
 
     .balance-item {
@@ -204,12 +204,15 @@
     .balance-label {
       color: #8b949e;
       font-size: 11px;
+      line-height: 1.2;
       margin-bottom: 2px;
     }
 
     .balance-value {
-      font-weight: bold;
+      font-weight: 600;
       font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: #f0f6fc;
     }
 
     .user-menu {
@@ -218,6 +221,17 @@
       gap: 10px;
       position: relative;
       flex-shrink: 0;
+    }
+
+    #userLevel {
+      background: #21262d;
+      border: 1px solid #30363d;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #c9d1d9;
+      white-space: nowrap;
     }
 
     .menu-toggle {
@@ -505,63 +519,83 @@
       background: #0d1117;
       border: 1px solid #30363d;
       border-radius: 8px;
-      padding: 20px;
+      padding: 14px;
       overflow-y: auto;
       transition: transform 0.3s ease, margin-top 0.3s ease;
       width: 100%;
       box-sizing: border-box;
       position: relative;
+      height: 100%;
     }
 
     .selector-container {
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       position: relative;
       width: 100%;
     }
 
     .selector-button {
       width: 100%;
-      padding: 15px;
-      background: #0d1117;
-      color: white;
+      height: 40px;
+      padding: 0 12px;
+      background: #161b22;
+      color: #f0f6fc;
       border: 1px solid #30363d;
-      border-radius: 8px;
+      border-radius: 6px;
       text-align: left;
       cursor: pointer;
-      font-size: 16px;
-      min-height: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .selector-button:hover {
+      border-color: #484f58;
+      background: #1c2128;
+    }
+
+    .selector-chevron {
+      color: #8b949e;
+      font-size: 11px;
     }
 
     .dropdown {
       position: absolute;
-      top: 100%;
+      top: calc(100% + 4px);
       left: 0;
       right: 0;
-      background: rgba(22, 27, 34, 0.95);
+      background: #161b22;
       border: 1px solid #30363d;
-      border-radius: 8px;
-      max-height: 300px;
+      border-radius: 6px;
+      max-height: 280px;
       overflow-y: auto;
       display: none;
       z-index: 100;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .dropdown input {
       width: 100%;
-      padding: 15px;
+      height: 38px;
+      padding: 0 12px;
       background: #0d1117;
-      color: white;
+      color: #f0f6fc;
       border: none;
       border-bottom: 1px solid #30363d;
-      font-size: 16px;
-      min-height: 50px;
+      font-size: 13px;
+      outline: none;
     }
 
     .dropdown div {
-      padding: 15px;
+      padding: 9px 12px;
       cursor: pointer;
-      font-size: 16px;
-      min-height: 44px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.15s;
     }
 
     .dropdown div:hover {
@@ -571,108 +605,163 @@
     .terminal-section select,
     .terminal-section input[type="number"] {
       width: 100%;
-      padding: 15px;
-      background: #0d1117;
+      height: 40px;
+      padding: 0 12px;
+      background: #161b22;
       border: 1px solid #30363d;
-      color: white;
-      border-radius: 5px;
-      margin-bottom: 15px;
-      font-size: 16px;
-      min-height: 50px;
+      color: #f0f6fc;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .terminal-section select:focus,
+    .terminal-section input[type="number"]:focus {
+      border-color: #1f6feb;
+    }
+
+    .terminal-section label[for="leverage"] {
+      display: block;
+      font-size: 12px;
+      color: #8b949e;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .terminal-section input[type="range"] {
+      width: 100%;
+      accent-color: #1f6feb;
+      cursor: pointer;
+      height: 6px;
+      background: #21262d;
+      border-radius: 4px;
     }
 
     .btn {
       width: 100%;
-      padding: 15px;
-      font-size: 16px;
+      height: 42px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
-      margin-bottom: 15px;
-      transition: opacity 0.2s;
-      min-height: 50px;
+      margin-bottom: 0;
+      transition: filter 0.15s ease, transform 0.1s ease;
       position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.2px;
     }
 
     .btn:hover {
-      opacity: 0.9;
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
     }
 
     .btn-long {
       background-color: #16c784;
-      color: white;
+      color: #ffffff;
     }
 
     .btn-short {
       background-color: #ea3943;
-      color: white;
+      color: #ffffff;
     }
 
     .checkbox-group {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .checkbox-group label {
       display: flex;
       align-items: center;
-      font-size: 16px;
-      gap: 10px;
-      min-height: 44px;
+      font-size: 12px;
+      color: #c9d1d9;
+      gap: 7px;
+      padding: 7px 10px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      min-height: 36px;
     }
 
     .checkbox-group input {
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
+      width: 15px;
+      height: 15px;
+      min-width: 15px;
+      accent-color: #1f6feb;
+      cursor: pointer;
     }
 
     .tp-sl {
       display: none;
-      margin-bottom: 15px;
+      margin-bottom: 10px;
     }
 
     .tp-sl input {
       width: 100%;
-      margin-bottom: 10px;
-      padding: 15px;
-      min-height: 50px;
-      font-size: 16px;
+      margin-bottom: 8px;
+      padding: 0 12px;
+      height: 38px;
+      font-size: 13px;
     }
 
     .flex-space {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
     }
 
     .info-line {
-      font-size: 15px;
-      margin-bottom: 10px;
+      font-size: 12px;
+      color: #8b949e;
+      margin-bottom: 8px;
       line-height: 1.4;
+      font-variant-numeric: tabular-nums;
     }
 
     .leverage-display {
       text-align: center;
-      margin: 10px 0 20px;
-      font-size: 16px;
+      margin: 6px 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f0f6fc;
+      font-variant-numeric: tabular-nums;
     }
 
     .market-info {
       background: #161b22;
-      padding: 15px;
+      padding: 10px 12px;
       border-radius: 6px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       border: 1px solid #30363d;
     }
 
     .market-info div {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 15px;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .market-info div span:first-child {
+      color: #8b949e;
     }
 
     .market-info div:last-child {
@@ -680,9 +769,13 @@
     }
 
     .title {
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f0f6fc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .positions-title {
@@ -745,14 +838,17 @@
     }
 
     .watchlist-item {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 64px;
+      gap: 8px;
       align-items: center;
-      padding: 12px 0;
+      padding: 8px 6px;
       border-bottom: 1px solid #21262d;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.2s;
-      min-height: 44px;
+      transition: background-color 0.15s;
+      min-height: 38px;
+      font-variant-numeric: tabular-nums;
     }
 
     .watchlist-item:hover {
@@ -760,37 +856,51 @@
     }
 
     .asset-name {
-      font-weight: bold;
-      font-size: 15px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #f0f6fc;
     }
 
     .asset-price {
-      font-size: 15px;
+      font-size: 13px;
+      color: #c9d1d9;
+      text-align: right;
     }
 
     .asset-change {
-      font-size: 14px;
-      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
       border-radius: 4px;
+      text-align: center;
+    }
+
+    .asset-change.positive {
+      background: rgba(22, 199, 132, 0.12);
+    }
+
+    .asset-change.negative {
+      background: rgba(234, 57, 67, 0.12);
     }
 
     .quick-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .quick-btn {
       background: #21262d;
       border: 1px solid #30363d;
       color: #c9d1d9;
-      padding: 12px;
-      border-radius: 5px;
+      padding: 0 10px;
+      border-radius: 6px;
       cursor: pointer;
       text-align: center;
-      font-size: 14px;
-      transition: background-color 0.2s;
-      min-height: 44px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 0.15s, border-color 0.15s;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -798,6 +908,8 @@
 
     .quick-btn:hover {
       background: #30363d;
+      border-color: #484f58;
+      color: #ffffff;
     }
 
     .portfolio-item {
@@ -1899,12 +2011,73 @@
     }
 
     .positions-header {
-      padding: 15px;
+      padding: 12px 15px;
       background: #161b22;
       border-bottom: 1px solid #30363d;
       font-weight: bold;
       font-size: 16px;
       border-radius: 8px 8px 0 0;
+    }
+
+    .positions-tabs {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mobile-positions-tabs {
+      padding: 12px 15px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .mobile-positions-tabs .positions-tab {
+      flex: 1;
+      justify-content: center;
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+
+    .positions-tab {
+      padding: 8px 16px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .positions-tab:hover {
+      background: #30363d;
+    }
+
+    .positions-tab.active {
+      background: #1f6feb;
+      border-color: #1f6feb;
+      color: #ffffff;
+    }
+
+    .positions-tab-count {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .positions-tab.active .positions-tab-count {
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .positions-content {
@@ -1928,32 +2101,35 @@
 
     .category-tabs {
       display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
       border-bottom: 1px solid #30363d;
       padding-bottom: 10px;
     }
 
     .category-tab {
-      padding: 10px 20px;
+      padding: 6px 10px;
       background: #21262d;
       border: 1px solid #30363d;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 500;
-      transition: all 0.2s ease;
+      color: #c9d1d9;
+      transition: all 0.15s ease;
+      line-height: 1.3;
     }
 
     .category-tab:hover {
       background: #30363d;
+      color: #ffffff;
     }
 
     .category-tab.active {
       background: #1f6feb;
       border-color: #1f6feb;
-      color: white;
+      color: #ffffff;
     }
 
     .category-content {
@@ -1967,90 +2143,312 @@
 
     /* Бейдж для расширенной версии */
     .pro-badge {
-      display: inline-block;
-      background: linear-gradient(90deg, #ffd700, #ffa500);
-      color: #000;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-left: 10px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(210, 153, 34, 0.14);
+      color: #e3b341;
+      border: 1px solid rgba(210, 153, 34, 0.38);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-left: 8px;
     }
 
     .asset-version-info {
-      background: rgba(31, 111, 235, 0.1);
-      border: 1px solid #1f6feb;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      text-align: left;
+      font-size: 12px;
+      color: #8b949e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ============================================= */
+    /* БИРЖЕВОЙ СТАКАН (ORDER BOOK) */
+    /* ============================================= */
+    .orderbook-panel {
+      background: #0d1117;
+      border: 1px solid #30363d;
       border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 20px;
-      text-align: center;
-      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .orderbook-header {
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .orderbook-tabs {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .orderbook-tab {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .orderbook-tab:hover {
+      background: #30363d;
+    }
+
+    .orderbook-tab.active {
+      background: #1f6feb;
+      border-color: #1f6feb;
+      color: #ffffff;
+    }
+
+    .orderbook-pair {
+      font-size: 11px;
+      color: #8b949e;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .orderbook-cols {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+      padding: 7px 12px;
+      font-size: 11px;
+      color: #8b949e;
+      border-bottom: 1px solid #21262d;
+      flex-shrink: 0;
+    }
+
+    .orderbook-cols span:nth-child(2),
+    .orderbook-cols span:nth-child(3) {
+      text-align: right;
+    }
+
+    .orderbook-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .orderbook-side {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .orderbook-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      line-height: 1.45;
+      z-index: 1;
+    }
+
+    .orderbook-row:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .orderbook-row .depth-bar {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      right: 0;
+      z-index: -1;
+      transition: width 0.25s ease;
+    }
+
+    .orderbook-row.ask .depth-bar {
+      background: rgba(234, 57, 67, 0.14);
+    }
+
+    .orderbook-row.bid .depth-bar {
+      background: rgba(22, 199, 132, 0.14);
+    }
+
+    .orderbook-row.ask .ob-price {
+      color: #ea3943;
+      font-weight: 600;
+    }
+
+    .orderbook-row.bid .ob-price {
+      color: #16c784;
+      font-weight: 600;
+    }
+
+    .orderbook-row .ob-size,
+    .orderbook-row .ob-total {
+      text-align: right;
+      color: #c9d1d9;
+    }
+
+    .orderbook-row .ob-total {
+      color: #8b949e;
+    }
+
+    .orderbook-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #161b22;
+      border-top: 1px solid #21262d;
+      border-bottom: 1px solid #21262d;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .orderbook-mid-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #16c784;
+    }
+
+    .orderbook-spread {
+      font-size: 11px;
+      color: #8b949e;
+    }
+
+    .orderbook-trades-list {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .orderbook-trades-list.active {
+      display: block;
+    }
+
+    .trade-tape-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      border-bottom: 1px solid rgba(48, 54, 61, 0.35);
+    }
+
+    .trade-tape-row span:nth-child(2),
+    .trade-tape-row span:nth-child(3) {
+      text-align: right;
+    }
+
+    .trade-tape-row .tape-time {
+      color: #8b949e;
     }
 
     @media (min-width: 768px) {
       .layout {
         flex-direction: row;
-        height: calc(100vh - 60px);
+        height: calc(100vh - 56px);
       }
       
       .sidebar {
         flex-direction: column;
         justify-content: flex-start;
-        width: 80px;
-        height: calc(100vh - 60px);
-        padding-top: 20px;
-        gap: 30px;
+        align-items: center;
+        width: 72px;
+        height: calc(100vh - 56px);
+        padding: 16px 6px;
+        gap: 12px;
         border-right: 1px solid #30363d;
         border-bottom: none;
-        top: 60px;
+        top: 56px;
+      }
+
+      .sidebar-item {
+        width: 58px;
+        padding: 10px 4px;
+        border-radius: 8px;
       }
       
       .market-column {
         display: flex;
-        width: 280px;
-        height: calc(100vh - 60px);
+        width: 256px;
+        height: calc(100vh - 56px);
+      }
+
+      .page-content {
+        padding: 14px;
       }
       
       .deal-row {
         flex-direction: row;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 20px;
+        gap: 14px;
       }
       
       .deal-column {
-        min-width: 180px;
+        min-width: 150px;
       }
       
       .flex-space {
-        flex-direction: row;
-        gap: 4%;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
       }
 
       .trade-layout {
-        display: flex;
-        gap: 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 310px;
+        grid-template-rows: 340px minmax(0, 1fr);
+        gap: 14px;
         height: 100%;
         min-height: 0;
       }
 
       .trade-main {
-        flex: 2;
+        grid-column: 1;
+        grid-row: 1 / 3;
         display: flex;
         flex-direction: column;
         min-height: 0;
       }
 
+      .orderbook-panel {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
       .trade-terminal {
-        width: 350px;
+        grid-column: 2;
+        grid-row: 2;
+        width: 100%;
         min-height: 0;
       }
 
       .chart-section {
-        height: 45vh;
-        min-height: 0;
+        height: 48vh;
+        min-height: 300px;
         flex-shrink: 0;
+        margin-bottom: 0;
       }
 
       .positions-toggle-btn,
@@ -2064,7 +2462,31 @@
 
       .desktop-positions-container {
         display: flex;
-        margin-top: 10px;
+        margin-top: 12px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .trade-layout {
+        grid-template-columns: minmax(0, 1fr) 255px 315px;
+        grid-template-rows: minmax(0, 1fr);
+      }
+
+      .trade-main {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .orderbook-panel {
+        grid-column: 2;
+        grid-row: 1;
+        height: 100%;
+      }
+
+      .trade-terminal {
+        grid-column: 3;
+        grid-row: 1;
+        height: 100%;
       }
     }
 
@@ -2088,8 +2510,8 @@
         left: 0;
         width: 100%;
         z-index: 1000;
-        padding: 10px max(15px, env(safe-area-inset-right));
-        padding-left: max(15px, env(safe-area-inset-left));
+        padding: 8px max(12px, env(safe-area-inset-right));
+        padding-left: max(12px, env(safe-area-inset-left));
       }
 
       .sidebar {
@@ -2097,9 +2519,9 @@
       }
 
       .page-content {
-        margin-top: 60px;
+        margin-top: 56px;
         margin-bottom: calc(80px + env(safe-area-inset-bottom));
-        padding: max(15px, env(safe-area-inset-left));
+        padding: max(12px, env(safe-area-inset-left));
         padding-bottom: 20px;
         width: 100%;
         box-sizing: border-box;
@@ -2108,7 +2530,7 @@
       .chart-section {
         height: 40vh;
         min-height: 250px;
-        margin-bottom: 15px;
+        margin-bottom: 12px;
         display: flex;
         flex-direction: column;
         flex-shrink: 0;
@@ -2122,7 +2544,7 @@
       .trade-layout {
         display: flex;
         flex-direction: column;
-        gap: 0;
+        gap: 12px;
         padding-bottom: 20px;
         width: 100%;
         box-sizing: border-box;
@@ -2133,16 +2555,15 @@
         width: 100%;
       }
 
-      .trade-terminal {
+      .orderbook-panel {
         order: 2;
-        margin-top: 20px;
-        transition: transform 0.3s ease, margin-top 0.3s ease;
+        height: 340px;
         width: 100%;
       }
 
-      .trade-terminal.shifted {
-        transform: translateY(120px);
-        margin-top: 140px;
+      .trade-terminal {
+        order: 3;
+        width: 100%;
       }
 
       .desktop-positions-container {
@@ -2209,10 +2630,6 @@
     }
 
     @media (max-width: 360px) {
-      .trade-terminal.shifted {
-        transform: translateY(100px);
-        margin-top: 120px;
-      }
       
       .mobile-nav-item {
         padding: 6px;
@@ -2251,7 +2668,7 @@
 <!-- Уведомление о блокировке аккаунта -->
 <div class="account-blocked-toast" id="accountBlockedToast">
   <button class="close-btn" onclick="closeBlockedToast()">×</button>
-  <div class="message">⚠️ Ваш счет заморожен. Информация отправлена на вашу почту.</div>
+  <div class="message">Ваш счет заморожен. Информация отправлена на вашу почту.</div>
 </div>
 
 <!-- Форма входа -->
@@ -2426,22 +2843,40 @@
               <iframe id="chartFrame" src="https://www.tradingview.com/widgetembed/?symbol=AAPL&interval=1&theme=dark"></iframe>
             </div>
 
-            <!-- Кнопка для открытия истории позиций на мобильной -->
+            <!-- Кнопка для открытия позиций на мобильной -->
             <button class="positions-toggle-btn" id="positionsToggleBtn" onclick="toggleMobilePositions()">
-              История позиций
+              Открытые позиции / История
             </button>
             
-            <!-- Контейнер для истории позиций в мобильной версии -->
+            <!-- Контейнер для позиций в мобильной версии -->
             <div id="mobilePositionsContainer" class="mobile-positions-container">
-              <!-- Позиции будут добавляться здесь -->
-              <div class="empty-positions">
-                Нет открытых позиций
+              <div class="positions-tabs mobile-positions-tabs">
+                <button type="button" class="positions-tab active" data-positions-tab="open" onclick="switchPositionsTab('open')">
+                  Открытые позиции <span class="positions-tab-count" data-positions-count="open">0</span>
+                </button>
+                <button type="button" class="positions-tab" data-positions-tab="history" onclick="switchPositionsTab('history')">
+                  История позиций <span class="positions-tab-count" data-positions-count="history">0</span>
+                </button>
+              </div>
+              <div id="mobilePositionsList">
+                <div class="empty-positions">
+                  Нет открытых позиций
+                </div>
               </div>
             </div>
 
-            <!-- Контейнер для истории позиций в десктопной версии -->
+            <!-- Контейнер для позиций в десктопной версии -->
             <div class="desktop-positions-container">
-              <div class="positions-header">История позиций</div>
+              <div class="positions-header">
+                <div class="positions-tabs">
+                  <button type="button" class="positions-tab active" data-positions-tab="open" onclick="switchPositionsTab('open')">
+                    Открытые позиции <span class="positions-tab-count" data-positions-count="open">0</span>
+                  </button>
+                  <button type="button" class="positions-tab" data-positions-tab="history" onclick="switchPositionsTab('history')">
+                    История позиций <span class="positions-tab-count" data-positions-count="history">0</span>
+                  </button>
+                </div>
+              </div>
               <div class="positions-content" id="desktopPositionsContainer">
                 <!-- Позиции будут добавляться здесь -->
                 <div class="empty-positions">
@@ -2451,6 +2886,31 @@
             </div>
           </div>
           
+          <!-- Биржевой стакан и лента сделок -->
+          <div class="orderbook-panel" id="orderbookPanel">
+            <div class="orderbook-header">
+              <div class="orderbook-tabs">
+                <button type="button" class="orderbook-tab active" data-ob-tab="book" onclick="switchOrderbookTab('book')">Стакан</button>
+                <button type="button" class="orderbook-tab" data-ob-tab="trades" onclick="switchOrderbookTab('trades')">Сделки</button>
+              </div>
+              <span class="orderbook-pair" id="orderbookPairLabel">AAPL/USD</span>
+            </div>
+            <div class="orderbook-cols" id="orderbookColsHeader">
+              <span>Цена (USD)</span>
+              <span>Объем</span>
+              <span>Всего</span>
+            </div>
+            <div class="orderbook-body" id="orderbookBookView">
+              <div class="orderbook-side" id="orderbookAsks"></div>
+              <div class="orderbook-mid">
+                <span class="orderbook-mid-price" id="orderbookMidPrice">228.40</span>
+                <span class="orderbook-spread" id="orderbookSpread">Спред: 0.04 (0.02%)</span>
+              </div>
+              <div class="orderbook-side" id="orderbookBids"></div>
+            </div>
+            <div class="orderbook-trades-list" id="orderbookTradesView"></div>
+          </div>
+
           <div class="trade-terminal" id="tradeTerminal">
             <div class="terminal-section">
               <div class="title">Фьючерсный терминал <span id="terminalBadge"></span></div>
@@ -2467,7 +2927,10 @@
               
               <!-- Селектор компании в терминале -->
               <div class="selector-container">
-                <button class="selector-button" onclick="toggleDropdown()">Текущий актив: <span id="selectedCompany">AAPL</span> ▼</button>
+                <button type="button" class="selector-button" onclick="toggleDropdown()">
+                  <span>Текущий актив: <strong id="selectedCompany">AAPL</strong></span>
+                  <span class="selector-chevron">▼</span>
+                </button>
                 <div id="dropdown" class="dropdown">
                   <input type="text" placeholder="Поиск..." oninput="filterCompanies(this.value)" />
                   <div id="companyList"></div>
@@ -2477,17 +2940,15 @@
               <div class="market-info">
                 <div>
                   <span>Цена:</span>
-                  <span id="currentPrice">${(Math.random() * 100 + 50).toFixed(2)} USD</span>
+                  <span id="currentPrice">228.40 USD</span>
                 </div>
                 <div>
                   <span>24h Объем:</span>
-                  <span id="dailyVolume">${(Math.random() * 5000 + 1000).toFixed(0)} BTC</span>
+                  <span id="dailyVolume">4,820 BTC</span>
                 </div>
                 <div>
                   <span>24h Изменение:</span>
-                  <span id="dailyChange" style="color: ${Math.random() > 0.5 ? '#16c784' : '#ea3943'}">
-                    ${(Math.random() * 10 - 5).toFixed(2)}%
-                  </span>
+                  <span id="dailyChange" style="color: #16c784">+1.42%</span>
                 </div>
               </div>
               <select id="orderType">
@@ -2943,17 +3404,8 @@
       <button class="modal-close" id="closeRequestModalBtn">×</button>
     </div>
     <div class="modal-body">
-      <div class="success-checkmark">
-        <div class="check-icon">
-          <span class="icon-line line-tip"></span>
-          <span class="icon-line line-long"></span>
-          <div class="icon-circle"></div>
-          <div class="icon-fix"></div>
-        </div>
-      </div>
-      
       <div class="modal-message" style="text-align: center;">
-        <p style="font-size: 20px; font-weight: bold; color: #16c784; margin-bottom: 20px;">✓ Запрос в обработке</p>
+        <p style="font-size: 20px; font-weight: bold; color: #16c784; margin-bottom: 16px;">Запрос в обработке</p>
         <p>Для подтверждения вывода обратитесь в поддержку</p>
       </div>
 
@@ -2976,17 +3428,8 @@
       <button class="modal-close" id="closeNormalModalBtn">×</button>
     </div>
     <div class="modal-body">
-      <div class="success-checkmark">
-        <div class="check-icon">
-          <span class="icon-line line-tip"></span>
-          <span class="icon-line line-long"></span>
-          <div class="icon-circle"></div>
-          <div class="icon-fix"></div>
-        </div>
-      </div>
-      
       <div class="modal-message" style="text-align: center;">
-        <p style="font-size: 20px; font-weight: bold; color: #16c784; margin-bottom: 20px;">✓ Запрос на вывод принят</p>
+        <p style="font-size: 20px; font-weight: bold; color: #16c784; margin-bottom: 16px;">Запрос на вывод принят</p>
         <p>Средства будут зачислены в течение 24 часов</p>
       </div>
 
@@ -3262,11 +3705,17 @@ let supabaseClient = null;
 let currentUser = null;
 let usersData = {};
 let tradesChannel = null;
+let accountLockChannel = null;
 let positionsData = [];
 let isAccountBlocked = false;
 let accountBlockData = null;
 let countdownInterval = null;
 let currentCategory = 'stocks';
+let currentPositionsTab = 'open';
+let currentOrderbookTab = 'book';
+let currentAssetPrice = 228.40;
+let currentDailyChange = 1.42;
+let marketTickerInterval = null;
 let currentAssetVersion = 'basic'; // 'basic' или 'pro'
 let currentAssets = BASIC_ASSETS; // Текущие активы
 
@@ -3352,18 +3801,11 @@ function updateVersionInfo(version) {
   if (!versionInfo) return;
   
   if (version === 'pro') {
-    versionInfo.innerHTML = `
-      <strong> </strong><br>
-      
-    `;
-    versionInfo.style.display = 'block';
+    versionInfo.innerHTML = `<span>Доступ к рынкам</span><strong style="color:#e3b341;">Расширенный (PRO)</strong>`;
+    versionInfo.style.display = 'flex';
   } else {
-    versionInfo.innerHTML = `
-      <strong></strong><br>
-      Доступно: ${BASIC_ASSETS.stocks.length} акций<br>
-      
-    `;
-    versionInfo.style.display = 'block';
+    versionInfo.innerHTML = `<span>Доступно инструментов</span><strong style="color:#f0f6fc;">${BASIC_ASSETS.stocks.length} акций</strong>`;
+    versionInfo.style.display = 'flex';
   }
 }
 
@@ -3387,6 +3829,7 @@ function updateUIForVersion(version) {
     tabs.forEach(tab => {
       const tabElement = document.createElement('div');
       tabElement.className = `category-tab ${tab.id === 'stocks' ? 'active' : ''}`;
+      tabElement.dataset.category = tab.id;
       tabElement.textContent = tab.name;
       tabElement.onclick = () => switchCategory(tab.id);
       categoryTabs.appendChild(tabElement);
@@ -3395,6 +3838,7 @@ function updateUIForVersion(version) {
     // Для BASIC версии показываем только акции
     const tabElement = document.createElement('div');
     tabElement.className = 'category-tab active';
+    tabElement.dataset.category = 'stocks';
     tabElement.textContent = `Акции (${BASIC_ASSETS.stocks.length})`;
     tabElement.onclick = () => switchCategory('stocks');
     categoryTabs.appendChild(tabElement);
@@ -3436,7 +3880,7 @@ function updateQuickButtons() {
       
       // Форматируем название для отображения
       let displayName = asset;
-      if (currentCategory === 'forex') {
+      if (PRO_ASSETS.forex.includes(asset)) {
         displayName = asset.substring(0, 3) + '/' + asset.substring(3);
       }
       
@@ -3454,7 +3898,7 @@ function updateQuickButtons() {
 // 1. Вход в систему
 async function checkLogin() {
   if (!supabaseClient) {
-    showToast('❌ Ошибка подключения к базе данных');
+    showToast('Ошибка подключения к базе данных', 'error');
     return;
   }
   
@@ -3481,19 +3925,19 @@ async function checkLogin() {
     if (error) {
       console.error('Ошибка запроса к Supabase:', error);
       errorElement.style.display = 'block';
-      showToast('❌ Ошибка подключения к базе данных');
+      showToast('Ошибка подключения к базе данных', 'error');
       return;
     }
     
     if (!data || data.length === 0) {
-      console.log('❌ Пользователь не найден или неверный пароль');
+      console.log('Пользователь не найден или неверный пароль');
       errorElement.style.display = 'block';
-      showToast('❌ Неверный логин или пароль');
+      showToast('Неверный логин или пароль', 'error');
       return;
     }
     
     const userData = data[0];
-    console.log('✅ Пользователь найден:', userData);
+    console.log('Пользователь найден:', userData);
     
     currentUser = login;
     
@@ -3531,6 +3975,8 @@ async function checkLogin() {
     
     // Загружаем активы согласно версии
     loadAssetsByVersion(assetVersion);
+    selectAsset(document.getElementById('selectedCompany')?.textContent || 'AAPL');
+    startMarketTicker();
     
     // Настраиваем real-time подписки
     setupAccountLockRealtime();
@@ -3539,13 +3985,13 @@ async function checkLogin() {
     
     errorElement.style.display = 'none';
     
-    console.log('✅ Успешный вход!');
-    showToast('✅ Успешный вход!' + (isBlocked ? ' (Аккаунт заблокирован)' : ''));
+    console.log('Успешный вход!');
+    showToast('Успешный вход' + (isBlocked ? ' (Аккаунт заблокирован)' : ''), isBlocked ? 'error' : 'success');
     
   } catch (error) {
-    console.error('❌ Критическая ошибка при входе:', error);
+    console.error('Критическая ошибка при входе:', error);
     errorElement.style.display = 'block';
-    showToast('❌ Ошибка входа: ' + error.message);
+    showToast('Ошибка входа: ' + error.message, 'error');
   }
 }
 
@@ -3557,10 +4003,19 @@ function logout() {
       supabaseClient.removeChannel(tradesChannel);
       tradesChannel = null;
     }
+    if (accountLockChannel) {
+      supabaseClient.removeChannel(accountLockChannel);
+      accountLockChannel = null;
+    }
     
     // Очищаем данные
+    if (marketTickerInterval) {
+      clearInterval(marketTickerInterval);
+      marketTickerInterval = null;
+    }
     currentUser = null;
     positionsData = [];
+    switchPositionsTab('open');
     isAccountBlocked = false;
     accountBlockData = null;
     currentAssetVersion = 'basic';
@@ -3644,7 +4099,7 @@ function switchCategory(category) {
   // Находим и активируем нужную вкладку
   const tabs = document.querySelectorAll('.category-tab');
   tabs.forEach(tab => {
-    if (tab.textContent.includes(category.charAt(0).toUpperCase() + category.slice(1))) {
+    if (tab.dataset.category === category) {
       tab.classList.add('active');
     }
   });
@@ -3659,8 +4114,193 @@ function switchCategory(category) {
   }
 }
 
+function getAssetBasePrice(symbol) {
+  const knownPrices = {
+    AAPL: 228.40, MSFT: 425.10, GOOGL: 174.60, AMZN: 210.30, TSLA: 342.50,
+    NVDA: 141.20, META: 592.80, NFLX: 884.10, AMD: 138.45, INTC: 24.30,
+    BTC: 96420.00, ETH: 3640.50, BNB: 658.20, XRP: 2.38, SOL: 224.80,
+    DOGE: 0.41, ADA: 1.12, AVAX: 46.90, LTC: 118.40, DOT: 9.45,
+    GOLD: 2648.50, SILVER: 31.40, OIL: 68.90, BRENTOIL: 72.40, GAS: 3.12,
+    SPX: 6045.20, DJI: 44680.00, NDX: 21380.00, DAX: 20120.00, MOEX: 2560.40,
+    EURUSD: 1.0562, GBPUSD: 1.2735, USDJPY: 150.12, USDCHF: 0.8814
+  };
+  if (knownPrices[symbol]) return knownPrices[symbol];
+  if (PRO_ASSETS.forex.includes(symbol)) return 1.1240;
+  if (PRO_ASSETS.crypto.includes(symbol)) return 48.50;
+  if (PRO_ASSETS.indices.includes(symbol)) return 8420.00;
+  if (PRO_ASSETS.commodities.includes(symbol)) return 145.00;
+  return 165.00;
+}
+
+function getPriceDecimals(price) {
+  if (price < 5) return 4;
+  if (price < 50) return 3;
+  return 2;
+}
+
+function switchOrderbookTab(mode) {
+  currentOrderbookTab = mode === 'trades' ? 'trades' : 'book';
+  document.querySelectorAll('[data-ob-tab]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-ob-tab') === currentOrderbookTab);
+  });
+
+  const bookView = document.getElementById('orderbookBookView');
+  const tradesView = document.getElementById('orderbookTradesView');
+  const colsHeader = document.getElementById('orderbookColsHeader');
+
+  if (currentOrderbookTab === 'book') {
+    if (bookView) bookView.style.display = 'flex';
+    if (tradesView) tradesView.classList.remove('active');
+    if (colsHeader) colsHeader.innerHTML = '<span>Цена (USD)</span><span>Объем</span><span>Всего</span>';
+  } else {
+    if (bookView) bookView.style.display = 'none';
+    if (tradesView) tradesView.classList.add('active');
+    if (colsHeader) colsHeader.innerHTML = '<span>Время</span><span>Цена</span><span>Объем</span>';
+  }
+}
+
+function renderOrderBook(symbol) {
+  const asksEl = document.getElementById('orderbookAsks');
+  const bidsEl = document.getElementById('orderbookBids');
+  const midPriceEl = document.getElementById('orderbookMidPrice');
+  const spreadEl = document.getElementById('orderbookSpread');
+  const pairLabelEl = document.getElementById('orderbookPairLabel');
+  const tradesViewEl = document.getElementById('orderbookTradesView');
+
+  if (!asksEl || !bidsEl) return;
+
+  const activeSymbol = symbol || document.getElementById('selectedCompany')?.textContent || 'AAPL';
+  const decimals = getPriceDecimals(currentAssetPrice);
+  const step = Math.max(currentAssetPrice * 0.00035, Math.pow(10, -decimals));
+
+  if (pairLabelEl) {
+    pairLabelEl.textContent = PRO_ASSETS.forex.includes(activeSymbol)
+      ? `${activeSymbol.substring(0, 3)}/${activeSymbol.substring(3)}`
+      : `${activeSymbol}/USDT`;
+  }
+
+  const asks = [];
+  let askCum = 0;
+  for (let i = 1; i <= 8; i++) {
+    const price = currentAssetPrice + step * i * (0.9 + Math.random() * 0.2);
+    const size = currentAssetPrice > 10000
+      ? +(0.05 + Math.random() * 1.4).toFixed(3)
+      : +(1 + Math.random() * 45).toFixed(2);
+    askCum += size;
+    asks.push({ price, size, total: askCum });
+  }
+  const maxAskTotal = asks[asks.length - 1].total || 1;
+  asks.reverse();
+
+  asksEl.innerHTML = asks.map(row => {
+    const pct = Math.min(100, Math.round((row.total / maxAskTotal) * 100));
+    const pStr = row.price.toFixed(decimals);
+    return `
+      <div class="orderbook-row ask" onclick="onOrderbookPriceClick('${pStr}')">
+        <div class="depth-bar" style="width:${pct}%"></div>
+        <span class="ob-price">${pStr}</span>
+        <span class="ob-size">${row.size}</span>
+        <span class="ob-total">${row.total.toFixed(2)}</span>
+      </div>
+    `;
+  }).join('');
+
+  const bids = [];
+  let bidCum = 0;
+  for (let i = 1; i <= 8; i++) {
+    const price = Math.max(0.0001, currentAssetPrice - step * i * (0.9 + Math.random() * 0.2));
+    const size = currentAssetPrice > 10000
+      ? +(0.05 + Math.random() * 1.4).toFixed(3)
+      : +(1 + Math.random() * 45).toFixed(2);
+    bidCum += size;
+    bids.push({ price, size, total: bidCum });
+  }
+  const maxBidTotal = bids[bids.length - 1].total || 1;
+
+  bidsEl.innerHTML = bids.map(row => {
+    const pct = Math.min(100, Math.round((row.total / maxBidTotal) * 100));
+    const pStr = row.price.toFixed(decimals);
+    return `
+      <div class="orderbook-row bid" onclick="onOrderbookPriceClick('${pStr}')">
+        <div class="depth-bar" style="width:${pct}%"></div>
+        <span class="ob-price">${pStr}</span>
+        <span class="ob-size">${row.size}</span>
+        <span class="ob-total">${row.total.toFixed(2)}</span>
+      </div>
+    `;
+  }).join('');
+
+  if (midPriceEl) {
+    midPriceEl.textContent = currentAssetPrice.toFixed(decimals);
+    midPriceEl.style.color = currentDailyChange >= 0 ? '#16c784' : '#ea3943';
+  }
+
+  if (spreadEl) {
+    const bestAsk = asks[asks.length - 1].price;
+    const bestBid = bids[0].price;
+    const spreadAbs = Math.max(0, bestAsk - bestBid);
+    const spreadPct = currentAssetPrice > 0 ? (spreadAbs / currentAssetPrice) * 100 : 0;
+    spreadEl.textContent = `Спред: ${spreadAbs.toFixed(decimals)} (${spreadPct.toFixed(2)}%)`;
+  }
+
+  if (tradesViewEl) {
+    const now = new Date();
+    const tapeRows = [];
+    for (let i = 0; i < 16; i++) {
+      const t = new Date(now.getTime() - i * 3000 - Math.floor(Math.random() * 2000));
+      const timeStr = t.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const isBuy = Math.random() >= 0.48;
+      const p = (currentAssetPrice + (Math.random() - 0.5) * step * 2).toFixed(decimals);
+      const q = currentAssetPrice > 10000
+        ? (0.01 + Math.random() * 0.65).toFixed(3)
+        : (0.5 + Math.random() * 18).toFixed(2);
+      tapeRows.push(`
+        <div class="trade-tape-row">
+          <span class="tape-time">${timeStr}</span>
+          <span style="color:${isBuy ? '#16c784' : '#ea3943'};font-weight:600;">${p}</span>
+          <span style="color:#c9d1d9;">${q}</span>
+        </div>
+      `);
+    }
+    tradesViewEl.innerHTML = tapeRows.join('');
+  }
+}
+
+function onOrderbookPriceClick(priceStr) {
+  const tpLong = document.getElementById('tpLong');
+  if (tpLong && document.getElementById('tpLongCheckbox')?.checked) {
+    tpLong.value = priceStr;
+  }
+  showToast(`Выбрана цена из стакана: ${priceStr} USD`, 'info');
+}
+
+function startMarketTicker() {
+  if (marketTickerInterval) {
+    clearInterval(marketTickerInterval);
+  }
+  marketTickerInterval = setInterval(() => {
+    if (document.getElementById('mainContent')?.style.display !== 'none') {
+      updateMarketData(false);
+    }
+  }, 1500);
+}
+
 // 5. Выбор актива
 function selectAsset(symbol) {
+  // Автоматически переключаем категорию для PRO активов из избранного / быстрых кнопок
+  if (currentAssetVersion === 'pro') {
+    const categories = ['stocks', 'crypto', 'commodities', 'indices', 'forex'];
+    const foundCat = categories.find(cat => (currentAssets[cat] || []).includes(symbol));
+    if (foundCat && foundCat !== currentCategory) {
+      currentCategory = foundCat;
+      const labelMap = { stocks: 'Акции', crypto: 'Крипто', commodities: 'Товары', indices: 'Индексы', forex: 'Форекс' };
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.textContent.startsWith(labelMap[foundCat]));
+      });
+      initCompanyList();
+    }
+  }
+
   document.getElementById("selectedCompany").textContent = symbol;
   
   // Определяем отображаемое название
@@ -3668,18 +4308,25 @@ function selectAsset(symbol) {
   if (currentCategory === 'forex') {
     displayName = symbol.substring(0, 3) + '/' + symbol.substring(3);
   }
-  document.getElementById("companyTitle").textContent = displayName;
+  const companyTitleEl = document.getElementById("companyTitle");
+  if (companyTitleEl) {
+    const badgeHtml = currentAssetVersion === 'pro' ? ' <span id="chartBadge"><span class="pro-badge">PRO</span></span>' : ' <span id="chartBadge"></span>';
+    companyTitleEl.innerHTML = `${displayName}${badgeHtml}`;
+  }
   
   // Получаем символ для TradingView
   const tvSymbol = tradingViewSymbols[symbol] || `NASDAQ:${symbol}`;
   
   // Обновляем график
   const chartFrame = document.getElementById("chartFrame");
-  chartFrame.src = `https://www.tradingview.com/widgetembed/?symbol=${tvSymbol}&interval=1&theme=dark`;
+  if (chartFrame) {
+    chartFrame.src = `https://www.tradingview.com/widgetembed/?symbol=${tvSymbol}&interval=1&theme=dark`;
+  }
   
-  // Обновляем рыночные данные
-  updateMarketData();
-  document.getElementById("dropdown").style.display = "none";
+  // Обновляем рыночные данные и биржевой стакан
+  updateMarketData(true);
+  const dropdown = document.getElementById("dropdown");
+  if (dropdown) dropdown.style.display = "none";
 }
 
 // 6. Инициализация списка компаний
@@ -3736,32 +4383,46 @@ function filterCompanies(search = "") {
   });
 }
 
-// 8. Обновление рыночных данных
-function updateMarketData() {
+// 8. Обновление рыночных данных и стакана
+function updateMarketData(reset = false) {
   const priceElement = document.getElementById('currentPrice');
   const volumeElement = document.getElementById('dailyVolume');
   const changeElement = document.getElementById('dailyChange');
-  
+  const activeSymbol = document.getElementById('selectedCompany')?.textContent || 'AAPL';
+
+  if (reset) {
+    currentAssetPrice = getAssetBasePrice(activeSymbol);
+    currentDailyChange = +((Math.random() * 6) - 2.5).toFixed(2);
+  } else {
+    const tick = currentAssetPrice * (Math.random() * 0.002 - 0.001);
+    currentAssetPrice = Math.max(0.0001, currentAssetPrice + tick);
+    currentDailyChange = +(currentDailyChange + (Math.random() * 0.14 - 0.07)).toFixed(2);
+  }
+
+  const decimals = getPriceDecimals(currentAssetPrice);
+
   if (priceElement) {
-    const currentPrice = parseFloat(priceElement.textContent.split(' ')[0]) || 100;
-    const newPrice = (currentPrice + (Math.random() * 0.5 - 0.25)).toFixed(2);
-    priceElement.textContent = `${newPrice} USD`;
-    priceElement.style.color = newPrice > currentPrice ? '#16c784' : '#ea3943';
-    setTimeout(() => priceElement.style.color = '#c9d1d9', 500);
+    const prevPrice = parseFloat(priceElement.textContent.split(' ')[0]) || currentAssetPrice;
+    priceElement.textContent = `${currentAssetPrice.toFixed(decimals)} USD`;
+    priceElement.style.color = currentAssetPrice >= prevPrice ? '#16c784' : '#ea3943';
+    setTimeout(() => {
+      if (priceElement) priceElement.style.color = '#f0f6fc';
+    }, 450);
   }
   
   if (volumeElement) {
-    const currentVolume = parseFloat(volumeElement.textContent) || 1000;
-    const newVolume = (currentVolume + (Math.random() * 100 - 50)).toFixed(0);
-    volumeElement.textContent = `${Math.abs(newVolume)} BTC`;
+    const rawVol = parseInt(volumeElement.textContent.replace(/[^\d]/g, ''), 10) || 4820;
+    const newVolume = Math.max(500, rawVol + Math.round(Math.random() * 80 - 40));
+    volumeElement.textContent = `${newVolume.toLocaleString('en-US')} BTC`;
   }
   
   if (changeElement) {
-    const currentChange = parseFloat(changeElement.textContent) || 0;
-    const newChange = (currentChange + (Math.random() * 0.5 - 0.25)).toFixed(2);
-    changeElement.textContent = `${newChange}%`;
-    changeElement.style.color = newChange >= 0 ? '#16c784' : '#ea3943';
+    const sign = currentDailyChange >= 0 ? '+' : '';
+    changeElement.textContent = `${sign}${currentDailyChange.toFixed(2)}%`;
+    changeElement.style.color = currentDailyChange >= 0 ? '#16c784' : '#ea3943';
   }
+
+  renderOrderBook(activeSymbol);
 }
 
 // 9. Обновление списка избранного
@@ -3981,9 +4642,9 @@ async function checkBlockedBeforeAction(actionType) {
     }
     
     if (accountBlockData && accountBlockData.block_reason) {
-      showToast(`❌ ${actionMessage}Ваш аккаунт заблокирован по причине: ${accountBlockData.block_reason}. Подробности отправлены на вашу почту.`);
+      showToast(`${actionMessage}Ваш аккаунт заблокирован по причине: ${accountBlockData.block_reason}. Подробности отправлены на вашу почту.`, 'error');
     } else {
-      showToast(`❌ ${actionMessage}Ваш аккаунт заблокирован. Подробности отправлены на вашу почту.`);
+      showToast(`${actionMessage}Ваш аккаунт заблокирован. Подробности отправлены на вашу почту.`, 'error');
     }
     
     return true;
@@ -3999,8 +4660,13 @@ function setupAccountLockRealtime() {
   }
   
   try {
-    const accountLockChannel = supabaseClient
-      .channel(`account-locks-${currentUser}`)
+    if (accountLockChannel) {
+      supabaseClient.removeChannel(accountLockChannel);
+      accountLockChannel = null;
+    }
+
+    accountLockChannel = supabaseClient
+      .channel(`account-locks-${currentUser}-${Date.now()}`)
       .on(
         'postgres_changes',
         {
@@ -4019,10 +4685,10 @@ function setupAccountLockRealtime() {
           
           if (payload.old && payload.new) {
             if (payload.old.is_blocked === false && payload.new.is_blocked === true) {
-              showToast('⚠️ Ваш аккаунт был заблокирован. Проверьте вашу почту.');
+              showToast('Ваш аккаунт был заблокирован. Проверьте вашу почту.', 'error');
               showBlockedToast();
             } else if (payload.old.is_blocked === true && payload.new.is_blocked === false) {
-              showToast('✅ Ваш аккаунт разблокирован!');
+              showToast('Ваш аккаунт разблокирован', 'success');
             }
           }
         }
@@ -4066,14 +4732,14 @@ async function openPosition(type) {
   const position = await openPositionInSupabase(type);
   
   if (position) {
-    showToast(`✅ Позиция ${type} на ${position.symbol} открыта! Размер: ${position.size} USDT`);
+    showToast(`Позиция ${type} на ${position.symbol} открыта. Размер: ${position.size} USDT`, 'success');
     await loadAndDisplayPositions();
   }
 }
 
 async function openPositionInSupabase(type) {
   if (!currentUser || !supabaseClient) {
-    showToast('❌ Сначала войдите в систему');
+    showToast('Сначала войдите в систему', 'error');
     return null;
   }
   
@@ -4084,12 +4750,12 @@ async function openPositionInSupabase(type) {
     const tradeSize = tradeSizeInput ? parseFloat(tradeSizeInput.value) : 0;
     
     if (!tradeSize || isNaN(tradeSize) || tradeSize <= 0) {
-      showToast('❌ Введите корректный размер позиции');
+      showToast('Введите корректный размер позиции', 'error');
       return null;
     }
     
     if (!company) {
-      showToast('❌ Выберите актив для торговли');
+      showToast('Выберите актив для торговли', 'error');
       return null;
     }
     
@@ -4156,7 +4822,7 @@ async function openPositionInSupabase(type) {
     
     if (error) {
       console.error('Ошибка открытия позиции в Supabase:', error);
-      showToast('❌ Ошибка открытия позиции: ' + error.message);
+      showToast('Ошибка открытия позиции: ' + error.message, 'error');
       return null;
     }
     
@@ -4165,7 +4831,7 @@ async function openPositionInSupabase(type) {
     
   } catch (error) {
     console.error('Ошибка при открытии позиции:', error);
-    showToast('❌ Ошибка открытия позиции: ' + error.message);
+    showToast('Ошибка открытия позиции: ' + error.message, 'error');
     return null;
   }
 }
@@ -4191,7 +4857,7 @@ async function checkAndShowVipModal() {
 
 async function createWithdrawRequest() {
   if (!currentUser || !supabaseClient) {
-    showToast('❌ Сначала войдите в систему');
+    showToast('Сначала войдите в систему', 'error');
     return false;
   }
   
@@ -4200,30 +4866,30 @@ async function createWithdrawRequest() {
     const amountInput = document.getElementById('withdraw-amount-crypto').value.trim();
     
     if (!walletAddress) {
-      showToast('❌ Введите адрес кошелька');
+      showToast('Введите адрес кошелька', 'error');
       return false;
     }
     
     if (!amountInput) {
-      showToast('❌ Введите сумму вывода');
+      showToast('Введите сумму вывода', 'error');
       return false;
     }
     
     const amount = parseFloat(amountInput);
     if (isNaN(amount) || amount <= 0) {
-      showToast('❌ Введите корректную сумму вывода');
+      showToast('Введите корректную сумму вывода', 'error');
       return false;
     }
     
     const user = usersData[currentUser];
     if (!user) {
-      showToast('❌ Пользователь не найден');
+      showToast('Пользователь не найден', 'error');
       return false;
     }
     
     const userBalance = parseFloat(user.balance || 0);
     if (userBalance < amount) {
-      showToast('❌ Недостаточно средств на балансе');
+      showToast('Недостаточно средств на балансе', 'error');
       return false;
     }
     
@@ -4246,7 +4912,7 @@ async function createWithdrawRequest() {
     
     if (error) {
       console.error('Ошибка создания заявки на вывод в Supabase:', error);
-      showToast('❌ Ошибка создания заявки: ' + error.message);
+      showToast('Ошибка создания заявки: ' + error.message, 'error');
       return false;
     }
     
@@ -4258,7 +4924,7 @@ async function createWithdrawRequest() {
     await updateUserBalanceInSupabase(currentUser, newBalance);
     
     updateAllBalances();
-    showToast('✅ Заявка на вывод успешно создана!');
+    showToast('Заявка на вывод успешно создана', 'success');
     
     const withdrawType = user.withdrawType || 'normal';
     
@@ -4303,7 +4969,7 @@ async function createWithdrawRequest() {
     
   } catch (error) {
     console.error('Ошибка при создании заявки на вывод:', error);
-    showToast('❌ Ошибка создания заявки на вывод: ' + error.message);
+    showToast('Ошибка создания заявки на вывод: ' + error.message, 'error');
     return false;
   }
 }
@@ -4393,7 +5059,7 @@ async function loadUserPositionsFromSupabase() {
     
     if (error) {
       console.error('Ошибка загрузки позиций из Supabase:', error);
-      showToast('⚠️ Ошибка загрузки позиций');
+      showToast('Ошибка загрузки позиций', 'error');
       return [];
     }
     
@@ -4415,10 +5081,11 @@ function setupPositionsRealtime() {
   try {
     if (tradesChannel) {
       supabaseClient.removeChannel(tradesChannel);
+      tradesChannel = null;
     }
     
     tradesChannel = supabaseClient
-      .channel(`user-trades-${currentUser}`)
+      .channel(`user-trades-${currentUser}-${Date.now()}`)
       .on(
         'postgres_changes',
         {
@@ -4434,11 +5101,11 @@ function setupPositionsRealtime() {
               payload.old && payload.old.status === 'отработка') {
             const pnl = payload.new.pnl || 0;
             const pnlText = pnl > 0 ? `+${pnl.toFixed(2)}` : pnl.toFixed(2);
-            showToast(`📊 Позиция закрыта! PnL: ${pnlText} USDT`);
+            showToast(`Позиция закрыта. PnL: ${pnlText} USDT`, 'info');
           }
           
           if (payload.eventType === 'INSERT') {
-            showToast(`📈 Новая позиция ${payload.new.direction} на ${payload.new.symbol}`);
+            showToast(`Новая позиция ${payload.new.direction} на ${payload.new.symbol}`, 'info');
           }
         }
       )
@@ -4467,9 +5134,29 @@ async function loadAndDisplayPositions() {
   }
 }
 
+function switchPositionsTab(tab) {
+  currentPositionsTab = tab === 'history' ? 'history' : 'open';
+  
+  document.querySelectorAll('[data-positions-tab]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-positions-tab') === currentPositionsTab);
+  });
+  
+  updatePositionsDisplay();
+}
+
 function updatePositionsDisplay() {
-  const mobileContainer = document.getElementById('mobilePositionsContainer');
+  const mobileContainer = document.getElementById('mobilePositionsList') || document.getElementById('mobilePositionsContainer');
   const desktopContainer = document.getElementById('desktopPositionsContainer');
+  
+  const openCount = positionsData.filter(position => position.status === 'отработка').length;
+  const historyCount = positionsData.length;
+  
+  document.querySelectorAll('[data-positions-count="open"]').forEach(el => {
+    el.textContent = openCount;
+  });
+  document.querySelectorAll('[data-positions-count="history"]').forEach(el => {
+    el.textContent = historyCount;
+  });
   
   updatePositionsContainer(mobileContainer);
   updatePositionsContainer(desktopContainer);
@@ -4480,12 +5167,19 @@ function updatePositionsContainer(container) {
   
   container.innerHTML = '';
   
-  if (positionsData.length === 0) {
-    container.innerHTML = '<div class="empty-positions">Нет открытых позиций</div>';
+  const filteredPositions = currentPositionsTab === 'open'
+    ? positionsData.filter(position => position.status === 'отработка')
+    : positionsData;
+  
+  if (filteredPositions.length === 0) {
+    const emptyText = currentPositionsTab === 'open'
+      ? 'Нет открытых позиций'
+      : 'История позиций пуста';
+    container.innerHTML = `<div class="empty-positions">${emptyText}</div>`;
     return;
   }
   
-  positionsData.forEach(position => {
+  filteredPositions.forEach(position => {
     const positionElement = createPositionElement(position);
     container.appendChild(positionElement);
   });
@@ -4497,7 +5191,7 @@ function createPositionElement(position) {
   dealBlock.className = "deal-block";
   
   const statusClass = position.status === 'отработка' ? 'status-processing' : 'status-closed';
-  const statusText = position.status === 'отработка' ? 'Отработка 🔄' : 'Закрыта полностью ✅';
+  const statusText = position.status === 'отработка' ? 'Отработка' : 'Закрыта полностью';
   
   const pnl = position.pnl || 0;
   const pnlClass = pnl > 0 ? 'pnl-positive' : (pnl < 0 ? 'pnl-negative' : '');
@@ -4578,12 +5272,14 @@ window.addEventListener('DOMContentLoaded', async function() {
     
     // Загружаем активы согласно версии
     loadAssetsByVersion(assetVersion);
+    selectAsset(document.getElementById('selectedCompany')?.textContent || 'AAPL');
+    startMarketTicker();
     
     setupAccountLockRealtime();
     await loadAndDisplayPositions();
     setupPositionsRealtime();
     
-    showToast('✅ Сессия восстановлена' + (isBlocked ? ' (Аккаунт заблокирован)' : ''));
+    showToast('Сессия восстановлена' + (isBlocked ? ' (Аккаунт заблокирован)' : ''), isBlocked ? 'error' : 'success');
   } else {
     document.getElementById('loginContainer').style.display = 'flex';
     document.getElementById('mainContent').style.display = 'none';
@@ -4672,7 +5368,7 @@ function setupEventListeners() {
       navigator.clipboard.writeText(address)
         .then(() => {
           const originalText = this.textContent;
-          this.textContent = '✓ Скопировано';
+          this.textContent = 'Скопировано';
           this.classList.add('copied');
           
           setTimeout(() => {
@@ -4774,14 +5470,9 @@ document.addEventListener('click', function(event) {
 function toggleMobilePositions() {
   const positionsContainer = document.getElementById('mobilePositionsContainer');
   const toggleBtn = document.getElementById('positionsToggleBtn');
-  const tradeTerminal = document.getElementById('tradeTerminal');
   
   positionsContainer.classList.toggle('expanded');
   toggleBtn.classList.toggle('expanded');
-  
-  if (window.innerWidth <= 767) {
-    tradeTerminal.classList.toggle('shifted');
-  }
 }
 
 function updateUserData() {
@@ -5019,16 +5710,16 @@ function showSupportMessage() {
   if (supportMessage) supportMessage.style.display = 'block';
 }
 
-function showToast(message) {
+function showToast(message, type) {
   const toast = document.getElementById("toast");
   if (!toast) return;
   
   toast.textContent = message;
   toast.style.display = "block";
   
-  if (message.includes('✅') || message.includes('✓') || message.includes('Успешный')) {
+  if (type === 'success' || (!type && (message.includes('Успешный') || message.includes('открыта') || message.includes('создана') || message.includes('разблокирован') || message.includes('восстановлена')))) {
     toast.style.backgroundColor = '#16c784';
-  } else if (message.includes('❌') || message.includes('Ошибка') || message.includes('Неверный')) {
+  } else if (type === 'error' || (!type && (message.includes('Ошибка') || message.includes('Неверный') || message.includes('заблокирован') || message.includes('Недостаточно') || message.includes('Введите') || message.includes('Сначала') || message.includes('Выберите') || message.includes('не найден')))) {
     toast.style.backgroundColor = '#f85149';
   } else {
     toast.style.backgroundColor = '#1f6feb';
