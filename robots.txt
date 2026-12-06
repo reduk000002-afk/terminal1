@@ -1,0 +1,20 @@
+# Запрет для краулеров Google (используются для ИИ и поиска)
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Googlebot
+Disallow: /
+
+# Запрет для других популярных ИИ-ботов (OpenAI, Common Crawl, Anthropic)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+# Общий запрет для всех остальных роботов
+User-agent: *
+Disallow: /
